@@ -1,0 +1,11 @@
+{
+  "name": "Bellavista · Red vecinal",
+  "short_name": "Bellavista",
+  "description": "La red social del barrio de Bellavista (Sevilla).",
+  "lang": "es",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F0F2F5",
+  "theme_color": "#5BB3EE",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

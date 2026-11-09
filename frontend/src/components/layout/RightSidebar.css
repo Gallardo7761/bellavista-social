@@ -1,0 +1,79 @@
+.right-side {
+  position: sticky;
+  top: 84px;
+  align-self: start;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.side-title {
+  font-size: 1.05rem;
+  color: var(--text-2);
+  margin: 0 0 6px;
+}
+
+.side-empty {
+  margin: 0;
+  color: var(--text-2);
+  font-size: .95rem;
+}
+
+.ev-mini {
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.ev-mini strong {
+  display: block;
+  font-size: .95rem;
+  line-height: 1.3;
+}
+
+.ev-mini small {
+  color: var(--text-2);
+  font-size: .85rem;
+}
+
+.yearly-mini {
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+
+.yearly-mini:first-of-type {
+  border-top: 0;
+}
+
+.yearly-mini small {
+  display: block;
+  color: var(--accent-strong);
+  font-weight: 700;
+  font-size: .8rem;
+}
+
+.yearly-mini strong {
+  font-size: .95rem;
+}
+
+.contact {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 4px;
+  font-weight: 600;
+  font-size: .95rem;
+  border-radius: 8px;
+}
+
+@media (max-width: 960px) {
+  .right-side {
+    display: none;
+  }
+}

@@ -1,0 +1,26 @@
+.loading {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+}
+
+.loading i {
+  height: 14px;
+  border-radius: 99px;
+  background: var(--input);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.loading i:nth-child(1) {
+  width: 40%;
+}
+
+.loading i:nth-child(3) {
+  width: 70%;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: .4;
+  }
+}

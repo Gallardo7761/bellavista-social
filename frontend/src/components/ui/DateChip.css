@@ -1,0 +1,28 @@
+.date-chip {
+  flex-shrink: 0;
+  width: 3.1rem;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  border-radius: 10px;
+  padding: 10px 0;
+  background: var(--input);
+}
+
+.date-chip span,
+.date-chip b {
+  display: block;
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
+}
+
+.date-chip span {
+  font-size: .72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+.date-chip b {
+  font-size: 1.3rem;
+}

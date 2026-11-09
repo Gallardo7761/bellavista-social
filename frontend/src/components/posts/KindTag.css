@@ -1,0 +1,16 @@
+.kind-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--kc);
+  background: color-mix(in srgb, var(--kc) 12%, transparent);
+}
+
+.kind-tag .ico {
+  font-size: .95rem;
+}

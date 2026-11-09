@@ -1,0 +1,16 @@
+.place-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  min-height: 36px;
+  color: var(--link);
+  font-weight: 600;
+  font-size: .92rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.place-link .ico {
+  font-size: 1rem;
+}

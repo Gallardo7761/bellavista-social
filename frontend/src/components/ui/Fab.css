@@ -1,0 +1,27 @@
+.fab {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .fab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    position: fixed;
+    z-index: 1001;
+    right: 14px;
+    bottom: calc(78px + env(safe-area-inset-bottom));
+    min-height: 54px;
+    padding: 0 20px 0 16px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 700;
+    font-size: 1.02rem;
+    box-shadow: 0 4px 14px rgb(0 0 0 / .3);
+  }
+
+  .fab .ico {
+    font-size: 1.3rem;
+  }
+}

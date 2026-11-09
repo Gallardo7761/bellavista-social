@@ -1,0 +1,53 @@
+.comments {
+  padding: 12px 0 14px;
+  border-top: 1px solid var(--line);
+}
+
+.comments ul {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.comments li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.bubble {
+  min-width: 0;
+  padding: 8px 14px;
+  border-radius: 16px;
+  background: var(--input);
+  font-size: .95rem;
+}
+
+.bubble small {
+  color: var(--text-2);
+}
+
+.bubble p {
+  margin: 2px 0 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.comments form {
+  display: flex;
+  gap: 8px;
+}
+
+.comments .input {
+  border-radius: 999px;
+  padding-inline: 18px;
+}
+
+.comments .btn {
+  border-radius: 50%;
+  width: 46px;
+  padding: 0;
+  flex-shrink: 0;
+}

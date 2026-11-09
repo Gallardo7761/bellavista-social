@@ -1,0 +1,29 @@
+.avatar {
+  --av: var(--c-vecino);
+  flex-shrink: 0;
+  width: 2.7rem;
+  height: 2.7rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--av) 18%, var(--card));
+  color: var(--av);
+  font-weight: 800;
+  font-size: .85rem;
+}
+
+.avatar > span {
+  display: block;
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
+}
+
+.avatar.org {
+  border-radius: 12px;
+}
+
+.avatar.sm {
+  width: 2.2rem;
+  height: 2.2rem;
+  font-size: .72rem;
+}

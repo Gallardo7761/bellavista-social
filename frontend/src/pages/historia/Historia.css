@@ -1,0 +1,52 @@
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding-left: 46px;
+  position: relative;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 27px;
+  top: 26px;
+  bottom: 26px;
+  width: 3px;
+  background: var(--line);
+}
+
+.tl-item {
+  position: relative;
+  padding-bottom: 22px;
+}
+
+.tl-item:last-child {
+  padding-bottom: 0;
+}
+
+.tl-item::before {
+  content: "";
+  position: absolute;
+  left: -26px;
+  top: 6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--card);
+}
+
+.tl-item .year {
+  font-weight: 800;
+  color: var(--accent-strong);
+}
+
+.tl-item h3 {
+  font-size: 1.15rem;
+  margin: 2px 0 4px;
+}
+
+.tl-item p {
+  margin: 0;
+  color: var(--text-2);
+}

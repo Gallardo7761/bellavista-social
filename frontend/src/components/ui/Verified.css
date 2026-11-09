@@ -1,0 +1,8 @@
+.verified {
+  display: inline-flex;
+  color: var(--link);
+}
+
+.verified .ico {
+  font-size: 1rem;
+}

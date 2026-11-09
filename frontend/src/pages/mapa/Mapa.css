@@ -1,0 +1,271 @@
+.map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 16px;
+  align-items: start;
+}
+
+.map-wrap {
+  overflow: hidden;
+}
+
+.leaflet-map {
+  height: clamp(380px, 68vh, 680px);
+  width: 100%;
+  background: var(--input);
+  isolation: isolate;
+  z-index: 0;
+}
+
+.map-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: sticky;
+  top: 84px;
+}
+
+.layer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.layer-btn {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  align-items: center;
+  min-height: 56px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  text-align: left;
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+
+.layer-btn:hover {
+  background: var(--hover);
+}
+
+.layer-dot {
+  grid-row: 1 / 3;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--c);
+  color: #FFFFFF;
+}
+
+.layer-dot svg {
+  width: 20px;
+  height: 20px;
+}
+
+.layer-name {
+  font-weight: 700;
+  font-size: .98rem;
+}
+
+.layer-count {
+  grid-row: 1 / 3;
+  grid-column: 3;
+  padding-top: 2px;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.layer-state {
+  font-size: .85rem;
+  color: var(--text-2);
+}
+
+.layer-btn[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--c);
+}
+
+.layer-btn[aria-pressed="false"] .layer-dot {
+  background: var(--input);
+  color: var(--text-2);
+}
+
+.layer-btn[aria-pressed="false"] .layer-name {
+  color: var(--text-2);
+}
+
+.place-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.place-list button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  text-align: left;
+  font-weight: 600;
+  font-size: .95rem;
+}
+
+.place-list button:hover {
+  background: var(--hover);
+}
+
+.place-list button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.place-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--c);
+  flex-shrink: 0;
+}
+
+.pin {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--c);
+  color: #FFFFFF;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgb(0 0 0 / .35);
+}
+
+.pin .pin-ico {
+  width: 50%;
+  height: 50%;
+}
+
+.pin.sel {
+  box-shadow: 0 0 0 4px var(--c), 0 4px 10px rgb(0 0 0 / .4);
+}
+
+.leaflet-marker-icon:focus-visible {
+  outline: none;
+}
+
+.leaflet-marker-icon:focus-visible .pin {
+  box-shadow: 0 0 0 4px var(--focus);
+}
+
+.leaflet-container {
+  font: inherit;
+}
+
+.leaflet-control-zoom a {
+  width: 44px !important;
+  height: 44px !important;
+  line-height: 42px !important;
+  font-size: 24px !important;
+}
+
+.leaflet-control-attribution {
+  font-size: 12px;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.leaflet-popup-tip {
+  background: var(--card);
+}
+
+.leaflet-popup-content {
+  margin: 14px 16px;
+  font-size: 15px;
+  line-height: 1.45;
+  min-width: 220px;
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+  width: 36px;
+  height: 36px;
+  font-size: 24px;
+  line-height: 34px;
+  color: var(--text-2);
+}
+
+.popup h3 {
+  font-size: 17px;
+  margin: 6px 0 2px;
+  padding-right: 20px;
+}
+
+.popup p {
+  margin: 6px 0 0;
+}
+
+.popup-addr {
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.popup-layer {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--c);
+}
+
+.popup-events {
+  margin-top: 8px;
+}
+
+.popup-events ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+:root[data-theme="dark"] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(.92) contrast(.88) saturate(.6);
+}
+
+:root[data-theme="dark"] .leaflet-control-zoom a {
+  background: var(--card);
+  color: var(--text);
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .leaflet-control-attribution {
+  background: rgb(36 37 38 / .85);
+  color: var(--text-2);
+}
+
+:root[data-theme="dark"] .leaflet-control-attribution a {
+  color: var(--link);
+}
+
+@media (max-width: 960px) {
+  .map-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .map-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  .leaflet-map {
+    height: 58vh;
+  }
+}

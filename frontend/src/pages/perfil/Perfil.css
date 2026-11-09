@@ -1,0 +1,83 @@
+.profile-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.profile-form .avatar {
+  margin-bottom: 2px;
+}
+
+.profile-form .field {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings {
+  display: grid;
+  padding: 4px 20px;
+}
+
+.settings button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+  text-align: left;
+}
+
+.settings button + button {
+  border-top: 1px solid var(--line);
+}
+
+.settings small {
+  display: block;
+  color: var(--text-2);
+  font-size: .9rem;
+}
+
+.settings i {
+  flex-shrink: 0;
+  position: relative;
+  width: 52px;
+  height: 30px;
+  border-radius: 99px;
+  background: var(--line);
+  transition: background .2s;
+}
+
+.settings i::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 1px 3px rgb(0 0 0 / .3);
+  transition: transform .2s var(--ease);
+}
+
+.settings [aria-checked="true"] i {
+  background: var(--accent-strong);
+}
+
+.settings [aria-checked="true"] i::after {
+  transform: translateX(22px);
+}
+
+:root[data-theme="dark"] .settings [aria-checked="true"] i::after {
+  background: var(--on-accent);
+}
+
+@media (max-width: 760px) {
+  .profile-form {
+    flex-wrap: wrap;
+  }
+
+  .profile-form .btn {
+    flex: 1 1 100%;
+  }
+}
