@@ -1,0 +1,90 @@
+x-hardening: &hardening
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  read_only: true
+  restart: unless-stopped
+
+x-logging: &logging
+  logging:
+    options:
+      max-size: 10m
+      max-file: "3"
+
+name: bellavista
+
+services:
+  backend:
+    <<: [*hardening, *logging]
+    build: ./backend
+    image: bellavista-backend:${VERSION:-latest}
+    container_name: bellavista-backend
+    mem_limit: 768m
+    pids_limit: 256
+    tmpfs:
+      - /tmp
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://${DB_HOST:-postgres}:5432/${DB_NAME:-bellavista}
+      SPRING_DATASOURCE_USERNAME: ${DB_USER:-bellavista}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:?Falta DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?Falta JWT_SECRET}
+      PUBLIC_URL: ${PUBLIC_URL:-https://bellavista.killobyte.es}
+      GOOGLE_CLIENT_IDS: ${GOOGLE_CLIENT_ID:-}
+      MAIL_HOST: ${MAIL_HOST:?Falta MAIL_HOST}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_AUTH: ${MAIL_AUTH:-true}
+      MAIL_STARTTLS: ${MAIL_STARTTLS:-true}
+      MAIL_FROM: ${MAIL_FROM:?Falta MAIL_FROM}
+      CONTACT_EMAIL: ${CONTACT_EMAIL:?Falta CONTACT_EMAIL}
+    volumes:
+      - uploads:/data/uploads
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:8080/api/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
+    networks:
+      - bellavista_internal
+      - infra_internal
+
+  web:
+    <<: [*hardening, *logging]
+    build:
+      context: ./frontend
+      args:
+        VITE_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+    image: bellavista-web:${VERSION:-latest}
+    container_name: bellavista
+    mem_limit: 64m
+    pids_limit: 64
+    tmpfs:
+      - /tmp
+      - /var/cache/nginx
+      - /var/run
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - bellavista_internal
+      - proxy_net
+
+volumes:
+  pgdata:
+  uploads:
+    driver: local
+    driver_opts:
+      type: cifs
+      device: "//${STORAGEBOX_USER:?Falta STORAGEBOX_USER en .env}.your-storagebox.de/${STORAGEBOX_USER}"
+      o: "addr=${STORAGEBOX_USER}.your-storagebox.de,username=${STORAGEBOX_USER},password=${STORAGEBOX_PASSWORD:?Falta STORAGEBOX_PASSWORD en .env},vers=3.1.1,seal,uid=10001,gid=10001,file_mode=0640,dir_mode=0750"
+
+networks:
+  infra_internal:
+    external: true
+  proxy_net:
+    external: true
+  bellavista_internal:
+    external: true

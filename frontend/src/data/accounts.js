@@ -3,7 +3,7 @@ export const ACCOUNT_TYPES = {
   bar: { label: "Bar", color: "var(--c-bar)" },
   comercio: { label: "Comercio", color: "var(--c-comercio)" },
   asociacion: { label: "Asociación", color: "var(--c-asociacion)" },
-  distrito: { label: "Distrito", color: "var(--c-distrito)" },
+  publico: { label: "Servicio público", color: "var(--c-publico)" },
   hermandad: { label: "Hermandad", color: "var(--c-hermandad)" },
   club: { label: "Club", color: "var(--c-club)" },
 };

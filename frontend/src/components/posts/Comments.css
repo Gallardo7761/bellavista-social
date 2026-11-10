@@ -11,10 +11,18 @@
   gap: 10px;
 }
 
-.comments li {
+.comment {
   display: flex;
   align-items: flex-start;
   gap: 8px;
+}
+
+.comment-main {
+  min-width: 0;
+}
+
+.comments .replies {
+  margin: 8px 0 0 42px;
 }
 
 .bubble {
@@ -45,9 +53,61 @@
   padding-inline: 18px;
 }
 
-.comments .btn {
+.comments form .btn {
   border-radius: 50%;
   width: 46px;
   padding: 0;
   flex-shrink: 0;
+}
+
+.comments .comment-edit {
+  flex-wrap: wrap;
+}
+
+.comments .comment-edit .btn {
+  width: auto;
+  border-radius: 999px;
+  padding: 0 16px;
+}
+
+.comment-actions {
+  display: flex;
+  gap: 14px;
+  padding: 2px 14px 0;
+}
+
+.comment-actions button {
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.comment-actions button:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.bubble.deleted {
+  font-style: italic;
+  color: var(--text-2);
+}
+
+.replying {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: .9rem;
+  color: var(--text-2);
+}
+
+.replying button {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
+.comments-login {
+  margin: 0;
+  color: var(--text-2);
 }

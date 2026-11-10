@@ -28,6 +28,16 @@ import {
   Check,
   ArrowLeft,
   Star,
+  Flag,
+  Mail,
+  LogOut,
+  ShieldCheck,
+  Settings,
+  Camera,
+  Pencil,
+  Reply,
+  Repeat,
+  ScrollText,
 } from "lucide-react";
 
 export const ICONS = {
@@ -60,6 +70,16 @@ export const ICONS = {
   tick: Check,
   back: ArrowLeft,
   star: Star,
+  flag: Flag,
+  mail: Mail,
+  logout: LogOut,
+  shield: ShieldCheck,
+  settings: Settings,
+  camera: Camera,
+  edit: Pencil,
+  reply: Reply,
+  repeat: Repeat,
+  rules: ScrollText,
 };
 
 export function Icon({ name, filled = false, className = "" }) {

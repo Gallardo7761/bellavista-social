@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_DB: bellavista
+      POSTGRES_USER: bellavista
+      POSTGRES_PASSWORD: bellavista
+    volumes:
+      - pgdata:/var/lib/postgresql
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+
+volumes:
+  pgdata:

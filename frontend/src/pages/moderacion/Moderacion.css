@@ -1,0 +1,105 @@
+.mod-help {
+  margin: 0 0 12px;
+  color: var(--text-2);
+  font-size: .92rem;
+}
+
+.mod-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.mod-item {
+  display: grid;
+  gap: 12px;
+}
+
+.mod-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mod-type {
+  font-weight: 800;
+}
+
+.mod-flag {
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--input);
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.mod-flag.mod-danger {
+  background: color-mix(in srgb, var(--danger) 15%, transparent);
+  color: var(--danger);
+}
+
+.mod-count {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--danger);
+}
+
+.mod-content {
+  margin: 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--line);
+  border-radius: 4px;
+  background: var(--hover);
+}
+
+.mod-content p {
+  margin: 4px 0;
+  white-space: pre-wrap;
+}
+
+.mod-content small,
+.mod-reasons small,
+.mod-gone {
+  color: var(--text-2);
+}
+
+.mod-gone {
+  margin: 0;
+}
+
+.mod-reasons {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 4px;
+}
+
+.mod-reason {
+  margin: 0;
+  color: var(--text-2);
+}
+
+.mod-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mod-actions .btn:not(.btn-primary):not(.btn-ghost) {
+  background: var(--input);
+}
+
+.mod-danger-btn {
+  color: var(--danger);
+}
+
+.silence {
+  display: grid;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}

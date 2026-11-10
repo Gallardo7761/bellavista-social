@@ -1,0 +1,58 @@
+.entrar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.entrar form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.entrar .btn {
+  justify-content: center;
+}
+
+.btn-google {
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.btn-google svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+.or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: var(--text-2);
+  font-size: .9rem;
+}
+
+.or::before,
+.or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.sent {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.sent > .ico {
+  font-size: 1.8rem;
+  color: var(--accent-strong);
+}
+
+.sent p {
+  margin: 0;
+}

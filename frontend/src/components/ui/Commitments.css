@@ -1,0 +1,44 @@
+.commitments {
+  border-left: 4px solid var(--ok);
+}
+
+.commitments h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+}
+
+.commitments h2 .ico {
+  color: var(--ok);
+  font-size: 1.3rem;
+}
+
+.commitments ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.commitments li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.commitments li .ico {
+  flex: none;
+  margin-top: .2em;
+  color: var(--ok);
+  stroke-width: 3;
+}
+
+.commitments .link {
+  display: inline-block;
+  margin-top: 12px;
+}

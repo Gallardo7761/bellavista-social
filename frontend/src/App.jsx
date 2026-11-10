@@ -1,6 +1,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { useRoute, go } from "@/lib/router.js";
 import { toast } from "@/lib/toast.js";
+import { getSession } from "@/lib/session.js";
 import TopBar from "@/components/layout/TopBar.jsx";
 import BottomNav from "@/components/layout/BottomNav.jsx";
 import LeftSidebar from "@/components/layout/LeftSidebar.jsx";
@@ -9,9 +10,10 @@ import Composer from "@/components/posts/Composer.jsx";
 import Loading from "@/components/ui/Loading.jsx";
 import Toast from "@/components/ui/Toast.jsx";
 import Fab from "@/components/ui/Fab.jsx";
+import ReportDialog from "@/components/ui/ReportDialog.jsx";
 import "./App.css";
 
-const STAY_AFTER_PUBLISH = ["inicio", "distrito"];
+const STAY_AFTER_PUBLISH = ["inicio", "mejoras"];
 
 export default function App() {
   const { route, arg, params } = useRoute();
@@ -23,13 +25,20 @@ export default function App() {
     document.title = `${route.title} · Bellavista`;
   }, [route]);
 
-  const openComposer = (kind = "vecinal") => setComposer({ open: true, kind });
+  function openComposer(kind = "vecinal") {
+    if (!getSession()) {
+      toast("Entra para publicar. No hace falta contraseña");
+      go("entrar");
+      return;
+    }
+    setComposer({ open: true, kind });
+  }
   const closeComposer = () => setComposer(c => ({ ...c, open: false }));
 
   function onPublished(post) {
     closeComposer();
     if (!STAY_AFTER_PUBLISH.includes(route.id)) go("inicio");
-    toast(post.kind === "incidencia" ? "Enviado. El Distrito ha recibido tu aviso" : "Publicado. Ya lo pueden ver tus vecinos");
+    toast("Publicado. Ya lo pueden ver tus vecinos");
   }
 
   function skipToContent(e) {
@@ -55,6 +64,7 @@ export default function App() {
       <Fab onClick={() => openComposer()} />
       <BottomNav section={section} />
       <Composer open={composer.open} initialKind={composer.kind} onClose={closeComposer} onPublished={onPublished} />
+      <ReportDialog />
       <Toast />
     </>
   );

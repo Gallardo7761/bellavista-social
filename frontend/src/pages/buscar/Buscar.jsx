@@ -30,6 +30,8 @@ export default function Buscar({ params }) {
         <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="¿Qué buscas?" aria-label="¿Qué buscas?" autoFocus />
       </form>
 
+      <br></br>
+
       {q.trim() && found && total === 0 && (
         <EmptyState icon="search" title={`No hay resultados para «${q.trim()}»`} text="Prueba con otras palabras o con menos." />
       )}

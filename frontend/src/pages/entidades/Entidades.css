@@ -1,0 +1,82 @@
+.entity-list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.entity-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.entity-item > div {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.entity-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-2);
+  font-size: .9rem;
+}
+
+.entity-form,
+.member-form {
+  display: grid;
+  gap: 14px;
+}
+
+.members {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.members li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+}
+
+.members li + li {
+  border-top: 1px solid var(--line);
+}
+
+.members li > b {
+  flex: 1;
+  min-width: 8rem;
+}
+
+.members select {
+  width: auto;
+  min-height: 40px;
+}
+
+.entity-photo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.entity-danger {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.entity-danger .btn {
+  color: var(--danger);
+}

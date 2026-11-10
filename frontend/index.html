@@ -4,17 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bellavista · Red vecinal</title>
-  <meta name="description" content="La red social del barrio de Bellavista (Sevilla): vecinos, asociaciones, comercios, bares y el Distrito.">
+  <meta name="description" content="La red social del barrio de Bellavista (Sevilla): vecinos, asociaciones, comercios y bares.">
   <meta name="theme-color" content="#F0F2F5">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
-  <script>
-    try {
-      var t = localStorage.getItem("bv-theme"), s = localStorage.getItem("bv-size");
-    } catch (e) {}
-    document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    if (s) document.documentElement.dataset.size = s;
-  </script>
+  <script src="/theme.js"></script>
 </head>
 <body>
   <div id="root"></div>

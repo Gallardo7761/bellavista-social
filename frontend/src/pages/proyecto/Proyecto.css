@@ -16,3 +16,7 @@
 .prose li {
   margin-bottom: 6px;
 }
+
+.commitments + .prose {
+  margin-top: 14px;
+}

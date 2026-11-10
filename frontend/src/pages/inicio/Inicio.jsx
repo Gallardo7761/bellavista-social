@@ -1,18 +1,16 @@
 import { useState } from "react";
-import { getMe, listEvents, listPosts } from "@/api/index.js";
+import { getMe, listEvents, listPosts, placeIndex } from "@/api/index.js";
 import { Icon } from "@/components/ui/Icon.jsx";
 import Avatar from "@/components/ui/Avatar.jsx";
 import DateChip from "@/components/ui/DateChip.jsx";
 import EmptyState from "@/components/ui/EmptyState.jsx";
 import FilterBar from "@/components/ui/FilterBar.jsx";
 import PostFeed from "@/components/posts/PostFeed.jsx";
-import { placeById } from "@/data/places.js";
 import { useData } from "@/lib/useData.js";
 import "./Inicio.css";
 
 const FILTERS = [
   ["todo", "Todo"],
-  ["aviso", "Avisos del Distrito"],
   ["vecinal", "Vecinos"],
   ["propuesta", "Propuestas"],
   ["incidencia", "Problemas en la calle"],
@@ -20,7 +18,6 @@ const FILTERS = [
 ];
 
 const FILTER_KINDS = {
-  aviso: ["aviso"],
   vecinal: ["vecinal", "perdido"],
   propuesta: ["propuesta"],
   incidencia: ["incidencia"],
@@ -32,6 +29,7 @@ export default function Inicio({ onCompose }) {
   const { data: posts = [], loading } = useData(listPosts);
   const { data: events = [] } = useData(listEvents);
   const { data: me } = useData(getMe);
+  const { data: places } = useData(placeIndex);
   const kinds = FILTER_KINDS[filter];
   const shown = posts.filter(p => !kinds || kinds.includes(p.kind));
   const thisWeek = events.slice(0, 3);
@@ -40,8 +38,8 @@ export default function Inicio({ onCompose }) {
     <>
       <section className="card composer-box" aria-label="Publicar">
         <div className="composer-row">
-          {me && <Avatar acc={{ ...me, name: me.name || "Tú" }} />}
-          <button className="fake-input" onClick={() => onCompose()}><span className="txt">¿Qué está pasando en el barrio?</span></button>
+          <Avatar acc={me} />
+          <button className="fake-input" onClick={() => onCompose()}><span className="txt">{me ? "¿Qué está pasando en el barrio?" : "Entra para contar algo al barrio"}</span></button>
         </div>
         <div className="composer-quick">
           <button onClick={() => onCompose("incidencia")}><Icon name="alert" className="q-red" /><span className="txt">Problema en la calle</span></button>
@@ -59,7 +57,7 @@ export default function Inicio({ onCompose }) {
                 <DateChip iso={e.date} />
                 <div className="week-text">
                   <strong>{e.title}</strong>
-                  <small>{placeById[e.placeId]?.name}</small>
+                  <small>{places?.bySlug.get(e.placeId)?.name}</small>
                 </div>
               </a>
             ))}

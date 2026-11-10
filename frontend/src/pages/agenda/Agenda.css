@@ -81,3 +81,35 @@
     gap: 2px;
   }
 }
+
+.agenda-new {
+  margin-top: 12px;
+  text-decoration: none;
+}
+
+.event-repeat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.event-desc {
+  white-space: pre-line;
+}
+
+.event-buttons {
+  display: grid;
+  gap: 6px;
+}
+
+@media (max-width: 560px) {
+  .event-row {
+    flex-wrap: wrap;
+  }
+
+  .event-buttons {
+    width: 100%;
+    grid-auto-flow: column;
+  }
+}

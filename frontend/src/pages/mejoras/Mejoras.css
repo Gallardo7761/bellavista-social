@@ -1,0 +1,55 @@
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 0 0 14px;
+}
+
+.stats a {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 2px;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+.stats a:hover {
+  background: var(--hover);
+}
+
+.stats dd {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--accent-strong);
+}
+
+.stats dt {
+  font-size: .88rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-2);
+}
+
+.mejoras-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mejoras-actions .btn:not(.btn-primary) {
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.section-label[id] {
+  scroll-margin-top: 80px;
+}
+
+@media (max-width: 760px) {
+  .mejoras-actions .btn {
+    flex: 1 1 100%;
+  }
+}

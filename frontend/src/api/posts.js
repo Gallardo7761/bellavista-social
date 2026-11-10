@@ -1,98 +1,106 @@
-import { read, write, newId } from "@/api/db.js";
-import { account } from "@/api/accounts.js";
-import { KINDS, MAX_TEXT } from "@/data/kinds.js";
+import { api } from "@/lib/session.js";
+import { notify } from "@/api/changes.js";
+import { context } from "@/api/identity.js";
+import { KIND_API, STATUS_API, toComment, toPost } from "@/api/mappers.js";
+import { placeUuid } from "@/api/places.js";
+import { MAX_COMMENT, MAX_TEXT } from "@/data/kinds.js";
 
-function view(post) {
-  const db = read();
-  const liked = db.myLikes.includes(post.id);
-  const supported = db.mySupports.includes(post.id);
-  return {
-    ...post,
-    author: account(post.authorId),
-    mine: post.authorId === db.me.id,
-    liked,
-    likes: post.likes + (liked ? 1 : 0),
-    supported,
-    supports: post.supports + (supported ? 1 : 0),
-    comments: db.comments
-      .filter(c => c.postId === post.id)
-      .sort((a, b) => a.createdAt - b.createdAt)
-      .map(c => ({ ...c, author: account(c.authorId), mine: c.authorId === db.me.id })),
-  };
-}
-
-function checkText(text) {
+function checkText(text, max) {
   const clean = (text || "").trim();
   if (!clean) throw new Error("Escribe un mensaje");
-  if (clean.length > MAX_TEXT) throw new Error(`El mensaje no puede pasar de ${MAX_TEXT} letras`);
+  if (clean.length > max) throw new Error(`El mensaje no puede pasar de ${max} letras`);
   return clean;
 }
 
-const toggle = (list, id) => (list.includes(id) ? list.filter(x => x !== id) : [...list, id]);
+const asParam = as => (as ? `?as=${as}` : "");
 
-export async function listPosts() {
-  return [...read().posts].sort((a, b) => b.createdAt - a.createdAt).map(view);
+async function page(query) {
+  const [ctx, result] = await Promise.all([context(), api("GET", `/posts?size=50${query}`)]);
+  return result.content.map(p => toPost(p, ctx));
+}
+
+export function listPosts() {
+  return page("");
+}
+
+export function listPostsBy(accountId) {
+  return page(`&author=${accountId}`);
 }
 
 export async function getPost(id) {
-  const post = read().posts.find(p => p.id === id);
-  return post ? view(post) : null;
+  try {
+    const [ctx, post] = await Promise.all([context(), api("GET", `/posts/${id}`)]);
+    return toPost(post, ctx);
+  } catch (err) {
+    if (err.status === 404) return null;
+    throw err;
+  }
 }
 
-export async function createPost({ kind, title, text, placeId }) {
-  if (!KINDS[kind]) throw new Error("Tipo de publicación desconocido");
-  const post = {
-    id: newId(),
-    authorId: read().me.id,
-    createdAt: Date.now(),
-    kind,
-    title: title?.trim() || undefined,
-    text: checkText(text),
-    placeId: placeId || undefined,
-    status: kind === "incidencia" ? "recibido" : undefined,
-    likes: 0,
-    supports: 0,
-  };
-  write(db => {
-    db.posts.push(post);
-    if (kind === "propuesta") db.mySupports.push(post.id);
+export async function createPost({ kind, title, text, placeId, photoIds = [], as }) {
+  const created = await api("POST", `/posts${asParam(as)}`, {
+    type: KIND_API[kind],
+    title: title?.trim() || null,
+    body: checkText(text, MAX_TEXT),
+    placeId: await placeUuid(placeId),
+    attachmentIds: photoIds,
   });
-  return view(post);
+  notify();
+  return toPost(created, await context());
+}
+
+export async function updatePost(id, { title, text, placeId }) {
+  await api("PUT", `/posts/${id}`, {
+    title: title?.trim() || null,
+    body: checkText(text, MAX_TEXT),
+    placeId: await placeUuid(placeId),
+  });
+  notify();
 }
 
 export async function deletePost(id) {
-  write(db => {
-    const post = db.posts.find(p => p.id === id);
-    if (!post) return;
-    if (post.authorId !== db.me.id) throw new Error("Solo puedes borrar tus publicaciones");
-    db.posts = db.posts.filter(p => p.id !== id);
-    db.comments = db.comments.filter(c => c.postId !== id);
-  });
+  await api("DELETE", `/posts/${id}`);
+  notify();
 }
 
-export async function toggleLike(id) {
-  write(db => {
-    db.myLikes = toggle(db.myLikes, id);
-  });
+export async function setPostStatus(id, status) {
+  await api("PUT", `/posts/${id}/status`, { status: STATUS_API[status] });
+  notify();
 }
 
-export async function toggleSupport(id) {
-  return write(db => {
-    db.mySupports = toggle(db.mySupports, id);
-    return db.mySupports.includes(id);
-  });
+export async function setPostResolved(id, resolved) {
+  await api(resolved ? "PUT" : "DELETE", `/posts/${id}/resolved`);
+  notify();
 }
 
-export async function addComment(postId, text) {
-  const comment = { id: newId(), postId, authorId: read().me.id, createdAt: Date.now(), text: checkText(text) };
-  write(db => {
-    if (!db.posts.some(p => p.id === postId)) throw new Error("Esta publicación ya no existe");
-    db.comments.push(comment);
-  });
+export async function toggleLike(post) {
+  await api(post.liked ? "DELETE" : "PUT", `/posts/${post.id}/like`);
+  notify();
+  return !post.liked;
+}
+
+export async function toggleSupport(post) {
+  await api(post.supported ? "DELETE" : "PUT", `/posts/${post.id}/support`);
+  notify();
+  return !post.supported;
+}
+
+export async function listComments(postId) {
+  const [ctx, list] = await Promise.all([context(), api("GET", `/posts/${postId}/comments`)]);
+  return list.map(c => toComment(c, ctx));
+}
+
+export async function addComment(postId, text, parentId) {
+  await api("POST", `/posts/${postId}/comments`, { body: checkText(text, MAX_COMMENT), parentId: parentId || null });
+  notify();
+}
+
+export async function updateComment(id, text) {
+  await api("PUT", `/comments/${id}`, { body: checkText(text, MAX_COMMENT) });
+  notify();
 }
 
 export async function deleteComment(id) {
-  write(db => {
-    db.comments = db.comments.filter(c => c.id !== id || c.authorId !== db.me.id);
-  });
+  await api("DELETE", `/comments/${id}`);
+  notify();
 }

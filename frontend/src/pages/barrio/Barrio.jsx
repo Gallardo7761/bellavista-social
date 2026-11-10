@@ -17,10 +17,10 @@ const FILTERS = [
   ["asociacion", "Asociaciones"],
   ["bar", "Bares"],
   ["comercio", "Comercios"],
-  ["otros", "Distrito, hermandades y clubes"],
+  ["otros", "Servicios públicos, hermandades y clubes"],
 ];
 
-const OTHERS = ["distrito", "hermandad", "club"];
+const OTHERS = ["publico", "hermandad", "club"];
 
 export default function Barrio() {
   const [filter, setFilter] = useState("todo");
@@ -28,7 +28,7 @@ export default function Barrio() {
   const items = directory.filter(d => filter === "todo" || d.type === filter || (filter === "otros" && OTHERS.includes(d.type)));
 
   function follow(d) {
-    toggleFollow(d.id).then(on => toast(on ? `Ahora sigues a ${d.name}` : `Has dejado de seguir a ${d.name}`), toastError);
+    toggleFollow(d).then(on => toast(on ? `Ahora sigues a ${d.name}` : `Has dejado de seguir a ${d.name}`), toastError);
   }
 
   return (
@@ -45,6 +45,18 @@ export default function Barrio() {
         <a className="card" href="#/proyecto">
           <Icon name="info" />
           <div><b>Sobre este proyecto</b><small>Qué es y para qué sirve</small></div>
+        </a>
+        <a className="card" href="#/privacidad">
+          <Icon name="shield" />
+          <div><b>Privacidad</b><small>Sin rastreadores ni publicidad</small></div>
+        </a>
+        <a className="card" href="#/normas">
+          <Icon name="rules" />
+          <div><b>Normas de la comunidad</b><small>Cómo nos tratamos aquí</small></div>
+        </a>
+        <a className="card" href="#/entidades">
+          <Icon name="people" />
+          <div><b>Tus entidades</b><small>Da de alta tu asociación, bar o comercio</small></div>
         </a>
       </div>
 

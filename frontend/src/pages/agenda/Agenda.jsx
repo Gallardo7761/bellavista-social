@@ -1,4 +1,4 @@
-import { listEvents, toggleSaveEvent } from "@/api/index.js";
+import { deleteEvent, listEvents, toggleSaveEvent } from "@/api/index.js";
 import { Icon } from "@/components/ui/Icon.jsx";
 import DateChip from "@/components/ui/DateChip.jsx";
 import EmptyState from "@/components/ui/EmptyState.jsx";
@@ -10,6 +10,8 @@ import { toast, toastError } from "@/lib/toast.js";
 import { longDate, toDate, MONTHS_LONG } from "@/lib/dates.js";
 import "./Agenda.css";
 
+const REPEAT_LABELS = { semanal: "Cada semana", quincenal: "Cada dos semanas", mensual: "Cada mes" };
+
 function monthLabel(iso) {
   const d = toDate(iso);
   const m = `${MONTHS_LONG[d.getMonth()]} de ${d.getFullYear()}`;
@@ -20,19 +22,26 @@ export default function Agenda() {
   const { data: events = [], loading } = useData(listEvents);
 
   function save(e) {
-    toggleSaveEvent(e.id).then(saved => toast(saved ? "Guardada en tus actividades" : "Quitada de tus actividades"), toastError);
+    toggleSaveEvent(e).then(saved => toast(saved ? "Te avisaremos si se cancela" : "Ya no te interesa"), toastError);
+  }
+
+  function cancel(e) {
+    const all = e.repeat ? " Se cancelarán todas sus fechas." : "";
+    if (!confirm(`¿Cancelar «${e.title}»?${all} Avisaremos por correo a quien le interesaba.`)) return;
+    deleteEvent(e.eventId).then(() => toast("Actividad cancelada"), toastError);
   }
 
   return (
     <>
       <header className="page-head">
         <h1>Agenda del barrio</h1>
-        <p>Actividades vecinales, cultura, cofradías, deporte y reuniones del Distrito.</p>
+        <p>Actividades vecinales, cultura, cofradías, deporte y reuniones del barrio.</p>
+        <a className="btn btn-primary agenda-new" href="#/nueva-actividad"><Icon name="plus" /><span className="txt">Crear actividad</span></a>
       </header>
 
       {loading && <Loading />}
       {!loading && events.length === 0 && (
-        <EmptyState icon="calendar" title="No hay actividades programadas" text="Cuando las asociaciones o el Distrito publiquen actividades, aparecerán aquí." />
+        <EmptyState icon="calendar" title="No hay actividades programadas" text="Cuando las asociaciones y entidades publiquen actividades, aparecerán aquí." />
       )}
 
       {events.map((e, i) => {
@@ -45,14 +54,23 @@ export default function Agenda() {
               <DateChip iso={e.date} />
               <div className="event-info">
                 <h3>{e.title}</h3>
-                <p>{longDate(e.date)}, a las {e.time}</p>
+                <p>{longDate(e.date)}, {e.endTime ? `de ${e.time} a ${e.endTime}` : `a las ${e.time}`}</p>
+                {e.repeat && <p className="event-repeat"><Icon name="repeat" /><span>{REPEAT_LABELS[e.repeat]}</span></p>}
                 <p>Organiza: {e.organizer.name}</p>
+                {e.desc && <p className="event-desc">{e.desc}</p>}
                 <PlaceLink id={e.placeId} />
               </div>
-              <button className="btn" aria-pressed={e.saved} onClick={() => save(e)}>
-                <Icon name="star" filled={e.saved} />
-                <span className="txt">{e.saved ? "Guardada" : "Me interesa"}</span>
-              </button>
+              <div className="event-buttons">
+                <button className="btn" aria-pressed={e.saved} onClick={() => save(e)}>
+                  <Icon name="star" filled={e.saved} />
+                  <span className="txt">{e.saved ? "Te interesa" : "Me interesa"}</span>
+                </button>
+                {e.mine && (
+                  <button className="btn btn-ghost" onClick={() => cancel(e)}>
+                    <span className="txt">Cancelar</span>
+                  </button>
+                )}
+              </div>
             </article>
           </div>
         );

@@ -3,9 +3,9 @@ import { MapContainer, TileLayer, Marker, Popup, LayerGroup, useMap } from "reac
 import L from "leaflet";
 import { renderToStaticMarkup } from "react-dom/server";
 import "leaflet/dist/leaflet.css";
-import { listDirectory, listEvents } from "@/api/index.js";
+import { listDirectory, listEvents, placeIndex } from "@/api/index.js";
 import { YEARLY } from "@/data/barrio.js";
-import { PLACES, LAYERS, MAP_CENTER, placeById } from "@/data/places.js";
+import { LAYERS, MAP_CENTER } from "@/data/places.js";
 import { Icon, ICONS } from "@/components/ui/Icon.jsx";
 import { useData } from "@/lib/useData.js";
 import { longDate } from "@/lib/dates.js";
@@ -46,7 +46,8 @@ function FocusPlace({ place, markers }) {
       return;
     }
     map.flyTo([place.lat, place.lng], 17, { duration: 0.6 });
-    map.once("moveend", open);
+    const timer = setTimeout(open, 700);
+    return () => clearTimeout(timer);
   }, [place, map, markers]);
   return null;
 }
@@ -85,21 +86,23 @@ function PlacePopup({ place, allEvents, directory }) {
 export default function Mapa({ params }) {
   const selected = params.get("lugar");
   const [active, setActive] = useState(() => new Set(Object.keys(LAYERS)));
-  const [current, setCurrent] = useState(() => placeById[selected] || null);
+  const [current, setCurrent] = useState(null);
+  const { data: index } = useData(placeIndex);
   const { data: events = [] } = useData(listEvents);
   const { data: directory = [] } = useData(listDirectory);
   const markers = useRef({});
+  const places = useMemo(() => index?.list ?? [], [index]);
 
   useEffect(() => {
-    const p = placeById[selected];
+    const p = index?.bySlug.get(selected);
     if (p) {
       setCurrent(p);
       setActive(a => new Set(a).add(p.layer));
     }
-  }, [selected]);
+  }, [selected, index]);
 
-  const counts = useMemo(() => Object.fromEntries(Object.keys(LAYERS).map(k => [k, PLACES.filter(p => p.layer === k).length])), []);
-  const visible = PLACES.filter(p => active.has(p.layer));
+  const counts = useMemo(() => Object.fromEntries(Object.keys(LAYERS).map(k => [k, places.filter(p => p.layer === k).length])), [places]);
+  const visible = places.filter(p => active.has(p.layer));
 
   function toggleLayer(key) {
     setActive(a => {
@@ -123,7 +126,7 @@ export default function Mapa({ params }) {
               <TileLayer url={TILES.url} attribution={TILES.attribution} />
               {Object.keys(LAYERS).map(key => active.has(key) && (
                 <LayerGroup key={key}>
-                  {PLACES.filter(p => p.layer === key).map(p => (
+                  {places.filter(p => p.layer === key).map(p => (
                     <Marker
                       key={p.id}
                       position={[p.lat, p.lng]}

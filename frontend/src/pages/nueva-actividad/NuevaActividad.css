@@ -1,0 +1,20 @@
+.activity-form {
+  display: grid;
+  gap: 14px;
+}
+
+.activity-when {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 560px) {
+  .activity-when {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .activity-when .field:first-child {
+    grid-column: span 2;
+  }
+}

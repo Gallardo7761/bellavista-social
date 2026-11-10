@@ -1,21 +1,28 @@
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icon.jsx";
-import { createPost, getMe, updateMe } from "@/api/index.js";
-import { COMPOSE_KINDS, KINDS, MAX_NAME, MAX_TEXT } from "@/data/kinds.js";
-import { PLACES } from "@/data/places.js";
-import { useData } from "@/lib/useData.js";
+import ActAsSelect, { useActingAccounts } from "@/components/ui/ActAsSelect.jsx";
+import PhotoPicker from "@/components/ui/PhotoPicker.jsx";
+import PlaceSelect from "@/components/ui/PlaceSelect.jsx";
+import { createPost } from "@/api/index.js";
+import { COMPOSE_KINDS, KINDS, MAX_TEXT } from "@/data/kinds.js";
 import "./Composer.css";
 
 export default function Composer({ open, initialKind, onClose, onPublished }) {
   const ref = useRef(null);
-  const { data: me } = useData(getMe);
+  const { find } = useActingAccounts();
   const [kind, setKind] = useState(initialKind);
-  const [name, setName] = useState("");
+  const [as, setAs] = useState("");
   const [title, setTitle] = useState("");
   const [text, setText] = useState("");
   const [placeId, setPlaceId] = useState("");
+  const [photos, setPhotos] = useState([]);
+  const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const hint = COMPOSE_KINDS.find(k => k.value === kind).hint;
+
+  const author = find(as);
+  const kinds = COMPOSE_KINDS.filter(k => !k.onlyFor || (author && k.onlyFor.includes(author.type)));
+  const current = kinds.some(k => k.value === kind) ? kind : "vecinal";
+  const hint = COMPOSE_KINDS.find(k => k.value === current).hint;
 
   useEffect(() => {
     const dlg = ref.current;
@@ -29,15 +36,26 @@ export default function Composer({ open, initialKind, onClose, onPublished }) {
 
   async function submit(e) {
     e.preventDefault();
+    setBusy(true);
+    setError("");
     try {
-      if (!me.name) await updateMe({ name });
-      const post = await createPost({ kind, title: kind === "propuesta" ? title : "", text, placeId });
+      const post = await createPost({
+        kind: current,
+        title: current === "propuesta" ? title : "",
+        text,
+        placeId,
+        photoIds: photos.map(p => p.id),
+        as: as || undefined,
+      });
       setTitle("");
       setText("");
       setPlaceId("");
+      setPhotos([]);
       onPublished(post);
     } catch (err) {
       setError(err.message);
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -52,11 +70,13 @@ export default function Composer({ open, initialKind, onClose, onPublished }) {
         </header>
 
         <div className="composer-body">
+          <ActAsSelect value={as} onChange={setAs} label="Publicar como" />
+
           <fieldset className="choices">
             <legend className="sr-only">Tipo de publicación</legend>
-            {COMPOSE_KINDS.map(k => (
+            {kinds.map(k => (
               <label key={k.value} style={{ "--kc": KINDS[k.value].color }}>
-                <input type="radio" name="kind" value={k.value} checked={kind === k.value} onChange={() => setKind(k.value)} />
+                <input type="radio" name="kind" value={k.value} checked={current === k.value} onChange={() => setKind(k.value)} />
                 <span>
                   <Icon name={KINDS[k.value].icon} />
                   <b>{k.title}</b>
@@ -66,18 +86,10 @@ export default function Composer({ open, initialKind, onClose, onPublished }) {
           </fieldset>
           <p className="choice-hint">{hint}</p>
 
-          {me && !me.name && (
-            <label className="field">
-              <span>Tu nombre</span>
-              <input className="input" value={name} onChange={e => setName(e.target.value)} maxLength={MAX_NAME} autoComplete="name" required />
-              <small>Así te verán tus vecinos. Solo te lo pedimos esta vez.</small>
-            </label>
-          )}
-
-          {kind === "propuesta" && (
+          {current === "propuesta" && (
             <label className="field">
               <span>Título de la propuesta</span>
-              <input className="input" value={title} onChange={e => setTitle(e.target.value)} maxLength={90} required />
+              <input className="input" value={title} onChange={e => setTitle(e.target.value)} maxLength={120} required />
             </label>
           )}
 
@@ -87,20 +99,15 @@ export default function Composer({ open, initialKind, onClose, onPublished }) {
             <small className="counter">{text.length} de {MAX_TEXT}</small>
           </label>
 
-          <label className="field">
-            <span>¿Dónde? <small>(si quieres)</small></span>
-            <select className="input" value={placeId} onChange={e => setPlaceId(e.target.value)}>
-              <option value="">Sin lugar concreto</option>
-              {PLACES.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
-            </select>
-          </label>
+          <PlaceSelect value={placeId} onChange={setPlaceId} />
+          <PhotoPicker photos={photos} onChange={setPhotos} onError={setError} />
 
           {error && <p className="form-error" role="alert">{error}</p>}
         </div>
 
         <footer>
           <button type="button" className="btn btn-ghost" onClick={onClose}><span className="txt">Cancelar</span></button>
-          <button type="submit" className="btn btn-primary"><span className="txt">Publicar</span></button>
+          <button type="submit" className="btn btn-primary" disabled={busy}><span className="txt">{busy ? "Publicando…" : "Publicar"}</span></button>
         </footer>
       </form>
     </dialog>

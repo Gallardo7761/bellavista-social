@@ -23,13 +23,13 @@
   --radius: 14px;
   --radius-sm: 10px;
   --ease: cubic-bezier(.2, .8, .2, 1);
-  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
 
   --c-vecino: #5F6B7A;
   --c-bar: #C2410C;
   --c-comercio: #1E7B34;
   --c-asociacion: #1D5FBF;
-  --c-distrito: #B91C1C;
+  --c-publico: #B91C1C;
   --c-hermandad: #7A3FB0;
   --c-club: #0F766E;
 
@@ -67,7 +67,7 @@
   --c-bar: #FB923C;
   --c-comercio: #6FD08C;
   --c-asociacion: #7CB3FF;
-  --c-distrito: #F87171;
+  --c-publico: #F87171;
   --c-hermandad: #C9A2F0;
   --c-club: #5EEAD4;
 
