@@ -46,9 +46,11 @@ export default function TopBar({ section }) {
     <header className="topbar">
       <div className="topbar-left">
         <a href="#/inicio" className="brand" aria-label="Bellavista, ir al inicio">
-          <span className="brand-mark" aria-hidden="true"><span>b</span></span>
-          <span className="brand-text txt">bellavista<span className="brand-tld">.social</span></span>
-          <span className="brand-beta txt">beta</span>
+          <span className="brand-mark" aria-hidden="true"><img src={"/logo.webp"} /></span>
+          <div style={{ display: "flex", gap: 4 }}>
+            <span className="brand-text txt">bellavista</span>
+            <span className="brand-beta txt">beta</span>
+          </div>
         </a>
       </div>
       <nav className="tabs" aria-label="Menú principal">

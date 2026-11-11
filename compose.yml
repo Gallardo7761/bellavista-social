@@ -78,8 +78,8 @@ volumes:
     driver: local
     driver_opts:
       type: cifs
-      device: "//${STORAGEBOX_USER:?Falta STORAGEBOX_USER en .env}.your-storagebox.de/${STORAGEBOX_USER}"
-      o: "addr=${STORAGEBOX_USER}.your-storagebox.de,username=${STORAGEBOX_USER},password=${STORAGEBOX_PASSWORD:?Falta STORAGEBOX_PASSWORD en .env},vers=3.1.1,seal,uid=10001,gid=10001,file_mode=0640,dir_mode=0750"
+      device: "//${STORAGEBOX_USER:?Falta STORAGEBOX_USER}.your-storagebox.de/${STORAGEBOX_USER}"
+      o: "addr=${STORAGEBOX_USER}.your-storagebox.de,username=${STORAGEBOX_USER},password=${STORAGEBOX_PASSWORD:?Falta STORAGEBOX_PASSWORD},vers=3.1.1,seal,uid=10001,gid=10001,file_mode=0640,dir_mode=0750"
 
 networks:
   infra_internal:
